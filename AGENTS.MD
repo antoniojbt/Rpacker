@@ -152,12 +152,13 @@ The repo uses GitHub Actions to:
 * Install dependencies
 * Run `R CMD check`
 * Generate code coverage via Codecov
-* Deploy `pkgdown` site
+
+Check and coverage workflows run for pull requests (including drafts), pushes to `master` and manual runs. Prose alone skips automatic checks except under `inst/`, `tests/` and `vignettes/`, where files can be package inputs. Keep existing unversioned dependencies. Use tested minimums (`>=`) for new requirements. Action tags and runner labels cannot express ranges.
 
 If modifying `.github/workflows/`, test using:
 
 ```bash
-act -j check  # if act is installed for local testing
+act -j R-CMD-check  # if act is installed for local testing
 ```
 
 ---
